@@ -1,0 +1,42 @@
+---
+- name: Paketlarni yangilash
+  apt:
+    update_cache: yes
+
+- name: Nginx o'rnatish
+  apt:
+    name: nginx
+    state: present
+
+- name: Sayt faylini joylashtirish
+  template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+    owner: www-data
+    group: www-data
+    mode: '0644'
+
+- name: Nginx konfiguratsiyasini nusxalash
+  copy:
+    src: nginx.conf
+    dest: /etc/nginx/sites-available/mysite
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Saytni yoqish
+  file:
+    src: /etc/nginx/sites-available/mysite
+    dest: /etc/nginx/sites-enabled/mysite
+    state: link
+
+- name: Default saytni o'chirish
+  file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+
+- name: Nginx restart
+  service:
+    name: nginx
+    state: restarted
+    enabled: yes

@@ -1,0 +1,8 @@
+---
+- name: Web server sozlash
+  hosts: web
+  become: yes
+  gather_facts: yes
+
+  roles:
+    - nginx

@@ -1,0 +1,30 @@
+# Terraform files
+*.tf.lock.hcl
+.terraform/
+.terraform.lock.hcl
+terraform.tfstate
+terraform.tfstate.*
+terraform.tfvars
+!terraform.tfvars.example
+crash.log
+crash.*.log
+terragrunt.hcl
+
+# Ansible
+*.retry
+.ansible_facts
+ansible-vault-password
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Temporary files
+*.tmp
+*.temp
+.env
+.env.local

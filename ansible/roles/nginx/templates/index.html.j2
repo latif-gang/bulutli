@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mening Saytim</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+        }
+        h1 { color: #333; font-size: 2.5em; margin-bottom: 15px; }
+        p  { color: #666; font-size: 1.2em; line-height: 1.6; margin-bottom: 10px; }
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin: 5px;
+            font-size: 0.9em;
+        }
+        .status { color: #27ae60; font-weight: bold; font-size: 1.1em; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Sayt Ishlayapti!</h1>
+        <p class="status">Server muvaffaqiyatli sozlandi</p>
+        <br>
+        <p>Server IP: <strong>{{ ansible_host }}</strong></p>
+        <p>Region: <strong>eu-north-1 (Stockholm)</strong></p>
+        <br>
+        <span class="badge">Terraform</span>
+        <span class="badge">Ansible</span>
+        <span class="badge">AWS EC2</span>
+        <span class="badge">Nginx</span>
+        <br><br>
+        <p>Deployment vaqti: <strong>{{ ansible_date_time.date }}</strong></p>
+    </div>
+</body>
+</html>
